@@ -1,0 +1,77 @@
+name: Publish verified WatchDev IPAs
+
+on:
+  workflow_dispatch:
+    inputs:
+      diagnostic_run:
+        description: Successful diagnostic workflow run ID
+        required: true
+        type: string
+      standalone_run:
+        description: Successful standalone watchOS workflow run ID
+        required: false
+        type: string
+      companion_run:
+        description: Successful companion workflow run ID
+        required: false
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Download diagnostic IPA
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.diagnostic_run }}
+          name: WatchDev-diagnostic-unsigned
+          path: release-files
+      - name: Download standalone IPA
+        if: inputs.standalone_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.standalone_run }}
+          name: WatchDev-standalone-unsigned
+          path: release-files
+      - name: Download companion IPA
+        if: inputs.companion_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.companion_run }}
+          name: WatchDev-companion-unsigned
+          path: release-files
+      - name: Verify the release files
+        env:
+          STANDALONE_RUN: ${{ inputs.standalone_run }}
+          COMPANION_RUN: ${{ inputs.companion_run }}
+        run: |
+          set -euo pipefail
+          verify() {
+            python3 Scripts/verify-ipa.py "release-files/$1-unsigned.ipa" \
+              --variant "$2" --sha256-file "release-files/$1-unsigned.ipa.sha256"
+          }
+          verify WatchDev diagnostic
+          if [[ -n "$STANDALONE_RUN" ]]; then verify WatchDevTestStandalone standalone; fi
+          if [[ -n "$COMPANION_RUN" ]]; then verify WatchDevTestCompanion companion; fi
+      - name: Create GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIAGNOSTIC_RUN: ${{ inputs.diagnostic_run }}
+        run: |
+          set -euo pipefail
+          build_commit=$(gh run view "$DIAGNOSTIC_RUN" --json headSha --jq .headSha)
+          gh release create "diagnostic-$DIAGNOSTIC_RUN" release-files/*.ipa release-files/*.ipa.sha256 \
+            --target "$build_commit" --prerelease --title "WatchDev 0.1.0 · Diagnostic iPhone" \
+            --notes "IPA compilés avec Xcode et vérifiés avant publication. Le fichier WatchDev-unsigned.ipa est destiné à SideInstaller. Validation sur iPhone et Apple Watch en attente."

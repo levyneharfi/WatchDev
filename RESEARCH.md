@@ -9,6 +9,8 @@
 - **Personal Team / compte Apple gratuit** : Xcode permet à un compte Apple de signer et d’exécuter des apps de développement sur ses propres appareils via l’équipe personnelle, avec des limitations. Cela n’équivaut pas à l’adhésion Apple Developer Program ni à une capacité générale de distribution. Les sources Apple publiques consultées n’affirment pas qu’un compte gratuit fournisse à une app tierce les droits d’enregistrer/provisionner une Apple Watch ou d’installer son bundle compagnon par WatchConnectivity. [Apple: Choosing a membership](https://developer.apple.com/support/compare-memberships/) · [Apple: Run your app on simulated or physical devices](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices)
 - **Parcours pris en charge** : la documentation Apple documente Xcode, le provisioning/signing Apple et la distribution via les canaux Apple. Pour une app watchOS, la montre est une cible associée à l’iPhone dans l’outillage de développement; les sources ci-dessus ne suffisent pas à établir un mécanisme public d’installation autonome contrôlé par une app iPhone. À concevoir comme une limite de faisabilité tant qu’une doc Apple explicite n’est pas trouvée.
 
+Le guide Apple précise que le réglage apparaît si l’appairage de développement est lancé ou si l’appareil a déjà été appairé à un Mac. La section consacrée à watchOS prévoit une confirmation sur la montre après son redémarrage. Cette procédure documente le parcours Device Hub et l’action manuelle de l’utilisateur. [Note Apple sur l’affichage du réglage](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)
+
 ## Croisement des dépôts publics
 
 | Projet | Faits déclarés dans README / métadonnées publiques | Portée pour WatchDev |
@@ -42,3 +44,21 @@ Séparer trois capacités dans les hypothèses du produit : (1) communication d�
 - AltStore: https://github.com/altstoreio/AltStore
 - AltSign path checked: https://github.com/altstoreio/AltSign
 - libimobiledevice: https://github.com/libimobiledevice/libimobiledevice
+
+## Révisions, versions et licences consultées
+
+Les champs proviennent des points de terminaison publics de GitHub. La release publiée et le tag renvoyé en tête sont indiqués séparément. La date de push est un signal d’activité.
+
+| Projet | Release publiée | Tag en tête | Dernier push UTC | Licence déclarée | Source figée |
+|---|---|---|---|---|---|
+| FrizzleM/SideInstaller | v2.6.0 | v2.6.0 | 2026-12-22 | [NOASSERTION](https://github.com/FrizzleM/SideInstaller/blob/a72338653c768b1c5bef9a6a299cf70790650b31/LICENSE.md) | [README @ a72338653](https://github.com/FrizzleM/SideInstaller/blob/a72338653c768b1c5bef9a6a299cf70790650b31/README.md) |
+| SideStore/SideStore | 0.7.0-alpha | v1.6.3 | 2026-12-16 | [AGPL-3.0](https://github.com/SideStore/SideStore/blob/452e5f97796e8feae1725e7b15f4b1b0923c8a08/LICENSE) | [README @ 452e5f977](https://github.com/SideStore/SideStore/blob/452e5f97796e8feae1725e7b15f4b1b0923c8a08/README.md) |
+| 9andmoai/Fairway | fairway-v0.5.3 | watch-refresh-verified-20261105 | 2026-12-16 | [AGPL-3.0](https://github.com/9andmoai/Fairway/blob/ae14c024fb68cda13e38422faa9caabdb1413aab/LICENSE) | [README @ ae14c024f](https://github.com/9andmoai/Fairway/blob/ae14c024fb68cda13e38422faa9caabdb1413aab/README.md) |
+| StikDebug/StikDebug | 3.4.0 | 3.4.0 | 2026-12-16 | [AGPL-3.0](https://github.com/StikDebug/StikDebug/blob/a70698fb4d720c8dfcbe98b444e28ebfb8fe2b36/LICENSE) | [README @ a70698fb4](https://github.com/StikDebug/StikDebug/blob/a70698fb4d720c8dfcbe98b444e28ebfb8fe2b36/README.md) |
+| jkcoxson/idevice | v0.1.68 | v0.1.68 | 2026-12-02 | [MIT](https://github.com/jkcoxson/idevice/blob/49e95846aede47a819177fcd51fcfbf92f1087a1/LICENSE.txt) | [README @ 49e95846a](https://github.com/jkcoxson/idevice/blob/49e95846aede47a819177fcd51fcfbf92f1087a1/README.md) |
+| doronz88/pymobiledevice3 | v11.83.0 | v11.83.0 | 2026-12-23 | [GPL-3.0](https://github.com/doronz88/pymobiledevice3/blob/38ae76cb84f9f1fadec6e24772418416ebe5f015/LICENSE) | [README @ 38ae76cb8](https://github.com/doronz88/pymobiledevice3/blob/38ae76cb84f9f1fadec6e24772418416ebe5f015/README.md) |
+| Rzbck/iloader-watch-companion | — | — | 2026-09-10 | [MIT](https://github.com/Rzbck/iloader-watch-companion/blob/404fe4c7f8ad610552ec2a4bc79a0d8d86c3048c/LICENSE) | [README @ 404fe4c7f](https://github.com/Rzbck/iloader-watch-companion/blob/404fe4c7f8ad610552ec2a4bc79a0d8d86c3048c/README.md) |
+| FrizzleM/siboot | — | — | 2026-12-16 | À confirmer | [README @ 8ca90ee78](https://github.com/FrizzleM/siboot/blob/8ca90ee78e04ef40c2e4909c84e878edb42265e6/README.md) |
+| altstoreio/AltStore | v2.3 | v2.3 | 2026-11-25 | [AGPL-3.0](https://github.com/altstoreio/AltStore/blob/56854e66fef2eac32dad88dcbad1dc131d430e60/LICENSE) | [README @ 56854e66f](https://github.com/altstoreio/AltStore/blob/56854e66fef2eac32dad88dcbad1dc131d430e60/README.md) |
+| altstoreio/AltSign | — | — | — | — | [404 lors de la consultation](https://api.github.com/repos/altstoreio/AltSign) |
+| libimobiledevice/libimobiledevice | 1.4.0 | 1.4.0 | 2026-12-20 | [LGPL-2.1](https://github.com/libimobiledevice/libimobiledevice/blob/d575e482df84eab43d84cbd8670e63892992bd20/COPYING) | [README @ d575e482d](https://github.com/libimobiledevice/libimobiledevice/blob/d575e482df84eab43d84cbd8670e63892992bd20/README.md) |
