@@ -29,7 +29,7 @@ final class ArchiveLibrary {
             let analysis = Task.detached(priority: .userInitiated) {
                 let scoped = url.startAccessingSecurityScopedResource()
                 defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-                return try ArchiveInspector.inspect(url: url)
+                return try ArchiveInspector().inspect(url: url)
             }
             Task {
                 defer { isAnalyzing = false }
