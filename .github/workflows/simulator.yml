@@ -34,9 +34,11 @@ jobs:
           sys.exit("No available iPhone simulator")
           ')
 
+          architecture=$(uname -m)
           derived="$RUNNER_TEMP/WatchDevSimulator"
           xcodebuild -project WatchDev.xcodeproj -scheme WatchDev \
-            -configuration Debug -destination "id=$simulator" -derivedDataPath "$derived" \
+            -configuration Debug -destination "platform=iOS Simulator,id=$simulator,arch=$architecture" \
+            -derivedDataPath "$derived" "ARCHS=$architecture" ONLY_ACTIVE_ARCH=YES \
             CODE_SIGNING_ALLOWED=NO build
 
           xcrun simctl bootstatus "$simulator" -b
