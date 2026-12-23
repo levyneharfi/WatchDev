@@ -2,8 +2,8 @@
 
 ## Préparer le premier diagnostic
 
-1. Dans Safari, téléchargez [WatchDev-unsigned.ipa](https://github.com/levyneharfi/WatchDev/releases/download/diagnostic-51357241123/WatchDev-unsigned.ipa).
-2. Retrouvez l’IPA dans le dossier Téléchargements de Fichiers. La [préversion GitHub](https://github.com/levyneharfi/WatchDev/releases/tag/diagnostic-51357241123) contient les deux apps de test et les sommes SHA-256.
+1. Dans Safari, téléchargez [WatchDev-unsigned.ipa](https://github.com/levyneharfi/WatchDev/releases/download/diagnostic-51359145634/WatchDev-unsigned.ipa).
+2. Retrouvez l’IPA dans le dossier Téléchargements de Fichiers. La [préversion GitHub](https://github.com/levyneharfi/WatchDev/releases/tag/diagnostic-51359145634) contient les deux apps de test et les sommes SHA-256.
 3. Dans SideInstaller, sélectionnez **Install Custom IPA**, puis **WatchDev-unsigned.ipa**.
 4. Suivez les écrans de signature et d’installation de SideInstaller. Utilisez votre compte Apple dans l’interface de l’outil et validez les demandes Apple qui vous concernent.
 5. Ouvrez **WatchDev**, puis **Diagnostics** et **Réessayer**. Via **Partager le rapport**, transmettez le résultat si vous souhaitez poursuivre la validation.

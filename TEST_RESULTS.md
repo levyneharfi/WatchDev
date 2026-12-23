@@ -3,9 +3,9 @@
 | Niveau | Résultat |
 |---|---|
 | Vérifié dans le code source | WatchConnectivity public, rapport, importateur et cibles WatchDev Test |
-| Test automatisé Linux | Swift 6.2.3, `swift test`. 10 tests réussis, 0 échec. États WatchConnectivity, réponse du compagnon, ZIP corrompu, chemins dangereux, liens symboliques, Info.plist et architectures |
+| Test automatisé Linux | Swift 6.2.3, `swift test`. 10 tests réussis, 0 échec. États WatchConnectivity, réponse du compagnon, ZIP corrompu, chemins dangereux, liens symboliques, Info.plist et plateformes Mach-O appareil ou simulateur |
 | Vérifications statiques | Analyse syntaxique des fichiers Swift Apple, vérification Bash et Actionlint. Le vérificateur Python a accepté les trois structures de test synthétiques et rejeté les variantes signée, simulateur et somme incorrecte |
-| Compilation cloud | Xcode 26.6 a compilé et vérifié `WatchDev-unsigned.ipa` sur macOS. [Exécution et journal](https://github.com/levyneharfi/WatchDev/actions/runs/51357241123) |
+| Compilation cloud | Xcode 26.6 a compilé et vérifié deux versions de `WatchDev-unsigned.ipa` sur macOS. [Version 0.1.0](https://github.com/levyneharfi/WatchDev/actions/runs/51357241123) · [Version 0.1.1](https://github.com/levyneharfi/WatchDev/actions/runs/51359145634) |
 | Compilation WatchDev Test | Xcode 26.6 a compilé et vérifié les deux archives appareil. [Autonome](https://github.com/levyneharfi/WatchDev/actions/runs/51357722921) · [Compagnon](https://github.com/levyneharfi/WatchDev/actions/runs/51357731417) |
 | Contrôle des fichiers publiés | Les trois IPA ont été téléchargés depuis la préversion. Le vérificateur de structure et `sha256sum -c` ont réussi pour les trois. L’inspecteur Swift a reconnu un bundle iPhone dans le diagnostic, un bundle watchOS dans l’autonome et les deux bundles dans le compagnon |
 | Simulateur | En attente |
@@ -18,8 +18,10 @@
 
 | Fichier | SHA-256 |
 |---|---|
-| `WatchDev-unsigned.ipa` | `3406c8f2bfa121671ed32f5096a1cc75a598e9762ffbe06c781171e869accf15` |
+| `WatchDev-unsigned.ipa` | `c3205dc62fe05982b245657dec6acab9cd2d838854210873b6573aa5e09fdff5` |
 | `WatchDevTestStandalone-unsigned.ipa` | `1b4ea21f746dc412e3197bc88ca3fbfca87036da0f7cb4875c117a051347ea6c` |
-| `WatchDevTestCompanion-unsigned.ipa` | `05af711fcb935ffa33809ac7b6796e7090f143523be9cd4fb37a399a1259c113` |
+| `WatchDevTestCompanion-unsigned.ipa` | `61dd07515ce27f57540410481c0f077c9f5d760de5519461af8782d3213cf995` |
 
-Les artefacts et leurs fichiers SHA-256 sont publiés dans la [préversion GitHub](https://github.com/levyneharfi/WatchDev/releases/tag/diagnostic-51357241123). [Exécution de publication](https://github.com/levyneharfi/WatchDev/actions/runs/51358186163)
+Les artefacts et leurs fichiers SHA-256 sont publiés dans la [préversion GitHub](https://github.com/levyneharfi/WatchDev/releases/tag/diagnostic-51359145634). [Exécution de publication](https://github.com/levyneharfi/WatchDev/actions/runs/51360086059)
+
+Le compte GitHub Actions a créé la première préversion. La création directe de la deuxième a renvoyé un 403. La publication a réussi après création d’un brouillon sur le tag du build, puis envoi et vérification des fichiers par le workflow. Les deux bundles iPhone de cette préversion incluent l’avis MIT de ZIPFoundation.

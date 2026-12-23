@@ -10,12 +10,14 @@ jobs:
   smoke:
     if: github.event.repository.visibility == 'public'
     runs-on: macos-26
-    timeout-minutes: 18
+    timeout-minutes: 10
+    env:
+      WATCHDEV_SIMULATOR_BUILD: ${{ runner.temp }}/WatchDevSimulator
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Build, install and launch WatchDev on an iPhone simulator
+      - name: Select an available iPhone simulator
         run: |
           set -euo pipefail
 
@@ -33,20 +35,28 @@ jobs:
                       sys.exit(0)
           sys.exit("No available iPhone simulator")
           ')
-
+          echo "WATCHDEV_SIMULATOR=$simulator" >> "$GITHUB_ENV"
+      - name: Build WatchDev for the simulator
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
           architecture=$(uname -m)
-          derived="$RUNNER_TEMP/WatchDevSimulator"
           xcodebuild -project WatchDev.xcodeproj -scheme WatchDev \
-            -configuration Debug -destination "platform=iOS Simulator,id=$simulator,arch=$architecture" \
-            -derivedDataPath "$derived" "ARCHS=$architecture" ONLY_ACTIVE_ARCH=YES \
+            -configuration Debug -destination "platform=iOS Simulator,id=$WATCHDEV_SIMULATOR,arch=$architecture" \
+            -derivedDataPath "$WATCHDEV_SIMULATOR_BUILD" "ARCHS=$architecture" ONLY_ACTIVE_ARCH=YES \
             CODE_SIGNING_ALLOWED=NO build
-
-          xcrun simctl bootstatus "$simulator" -b
-          xcrun simctl install "$simulator" "$derived/Build/Products/Debug-iphonesimulator/WatchDev.app"
-          launched=$(xcrun simctl launch "$simulator" org.watchdev.diagnostic)
+      - name: Boot the iPhone simulator
+        timeout-minutes: 3
+        run: xcrun simctl bootstatus "$WATCHDEV_SIMULATOR" -b
+      - name: Install and launch WatchDev
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          xcrun simctl install "$WATCHDEV_SIMULATOR" "$WATCHDEV_SIMULATOR_BUILD/Build/Products/Debug-iphonesimulator/WatchDev.app"
+          launched=$(xcrun simctl launch "$WATCHDEV_SIMULATOR" org.watchdev.diagnostic)
           echo "$launched"
           pid=${launched##* }
           [[ "$pid" =~ ^[0-9]+$ ]]
           sleep 5
           kill -0 "$pid"
-          echo "WatchDev process $pid is still running on simulator $simulator."
+          echo "WatchDev process $pid is still running on simulator $WATCHDEV_SIMULATOR."
