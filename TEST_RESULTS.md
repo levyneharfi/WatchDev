@@ -8,7 +8,7 @@
 | Compilation cloud | Xcode 26.6 a compilé et vérifié deux versions de `WatchDev-unsigned.ipa` sur macOS. [Version 0.1.0](https://github.com/levyneharfi/WatchDev/actions/runs/51357241123) · [Version 0.1.1](https://github.com/levyneharfi/WatchDev/actions/runs/51359145634) |
 | Compilation WatchDev Test | Xcode 26.6 a compilé et vérifié les deux archives appareil. [Autonome](https://github.com/levyneharfi/WatchDev/actions/runs/51357722921) · [Compagnon](https://github.com/levyneharfi/WatchDev/actions/runs/51357731417) |
 | Contrôle des fichiers publiés | Les trois IPA ont été téléchargés depuis la préversion. Le vérificateur de structure et `sha256sum -c` ont réussi pour les trois. L’inspecteur Swift a reconnu un bundle iPhone dans le diagnostic, un bundle watchOS dans l’autonome et les deux bundles dans le compagnon |
-| Simulateur | En attente |
+| Simulateur iPhone | Le journal confirme le lancement de WatchDev 0.1.1 et un processus encore actif après 5 secondes. L’exécution a ensuite été annulée alors que son statut global affichait encore « en cours ». [Journal du lancement](https://github.com/levyneharfi/WatchDev/actions/runs/51359205104/job/158674719191) |
 | iPhone physique | En attente |
 | Apple Watch physique | En attente |
 | Hypothèse ouverte | Visibilité d’une montre appairée via WatchConnectivity sur l’iPhone de référence pour une app iPhone autonome |
