@@ -12,7 +12,7 @@ WatchDev est un diagnostic iPhone pour Apple Watch et un inspecteur local d’ar
 
 ## Depuis l’iPhone
 
-Suivez le [guide d’installation et de test](Documentation/UTILISATION.md). Les exécutions du workflow et leurs artefacts sont disponibles depuis [GitHub Actions](https://github.com/levyneharfi/WatchDev/actions/workflows/watchdev.yml). L’IPA diagnostique est un binaire iPhone à faire signer.
+Téléchargez [WatchDev-unsigned.ipa](https://github.com/levyneharfi/WatchDev/releases/download/diagnostic-51357241123/WatchDev-unsigned.ipa) et suivez le [guide d’installation et de test](Documentation/UTILISATION.md). Les deux variantes WatchDev Test et les sommes SHA-256 sont jointes à la [préversion GitHub](https://github.com/levyneharfi/WatchDev/releases/tag/diagnostic-51357241123).
 
 ## Compilation et preuves
 

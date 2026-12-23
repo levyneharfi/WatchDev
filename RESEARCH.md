@@ -62,3 +62,21 @@ Les champs proviennent des points de terminaison publics de GitHub. La release p
 | altstoreio/AltStore | v2.3 | v2.3 | 2026-11-25 | [AGPL-3.0](https://github.com/altstoreio/AltStore/blob/56854e66fef2eac32dad88dcbad1dc131d430e60/LICENSE) | [README @ 56854e66f](https://github.com/altstoreio/AltStore/blob/56854e66fef2eac32dad88dcbad1dc131d430e60/README.md) |
 | altstoreio/AltSign | — | — | — | — | [404 lors de la consultation](https://api.github.com/repos/altstoreio/AltSign) |
 | libimobiledevice/libimobiledevice | 1.4.0 | 1.4.0 | 2026-12-20 | [LGPL-2.1](https://github.com/libimobiledevice/libimobiledevice/blob/d575e482df84eab43d84cbd8670e63892992bd20/COPYING) | [README @ d575e482d](https://github.com/libimobiledevice/libimobiledevice/blob/d575e482df84eab43d84cbd8670e63892992bd20/README.md) |
+
+### Manifestes et pages de compatibilité au même commit
+
+- SideStore/SideStore. [.gitmodules](https://github.com/SideStore/SideStore/blob/452e5f97796e8feae1725e7b15f4b1b0923c8a08/.gitmodules) · [Package.resolved](https://github.com/SideStore/SideStore/blob/452e5f97796e8feae1725e7b15f4b1b0923c8a08/AltStore.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved)
+- 9andmoai/Fairway. [SIDESTORE_WATCH_FEASIBILITY.md](https://github.com/9andmoai/Fairway/blob/ae14c024fb68cda13e38422faa9caabdb1413aab/docs/old/SIDESTORE_WATCH_FEASIBILITY.md) · [WATCH_PERSONAL_RESULTS.md](https://github.com/9andmoai/Fairway/blob/ae14c024fb68cda13e38422faa9caabdb1413aab/docs/old/WATCH_PERSONAL_RESULTS.md)
+- StikDebug/StikDebug. [Package.resolved](https://github.com/StikDebug/StikDebug/blob/a70698fb4d720c8dfcbe98b444e28ebfb8fe2b36/StikDebug.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved)
+- jkcoxson/idevice. [Cargo.toml](https://github.com/jkcoxson/idevice/blob/49e95846aede47a819177fcd51fcfbf92f1087a1/Cargo.toml)
+- doronz88/pymobiledevice3. [pyproject.toml](https://github.com/doronz88/pymobiledevice3/blob/38ae76cb84f9f1fadec6e24772418416ebe5f015/pyproject.toml)
+- Rzbck/iloader-watch-companion. [COMPATIBILITY.md](https://github.com/Rzbck/iloader-watch-companion/blob/404fe4c7f8ad610552ec2a4bc79a0d8d86c3048c/docs/COMPATIBILITY.md) · [TESTING.md](https://github.com/Rzbck/iloader-watch-companion/blob/404fe4c7f8ad610552ec2a4bc79a0d8d86c3048c/docs/TESTING.md)
+- FrizzleM/siboot. [.gitmodules](https://github.com/FrizzleM/siboot/blob/8ca90ee78e04ef40c2e4909c84e878edb42265e6/.gitmodules)
+- altstoreio/AltStore. [.gitmodules](https://github.com/altstoreio/AltStore/blob/56854e66fef2eac32dad88dcbad1dc131d430e60/.gitmodules) · [Package.resolved](https://github.com/altstoreio/AltStore/blob/56854e66fef2eac32dad88dcbad1dc131d430e60/AltStore.xcworkspace/xcshareddata/swiftpm/Package.resolved)
+- libimobiledevice/libimobiledevice. [configure.ac](https://github.com/libimobiledevice/libimobiledevice/blob/d575e482df84eab43d84cbd8670e63892992bd20/configure.ac)
+
+Les dépôts étudiés servent à la comparaison documentaire. Les sources retenues pour les cibles de ce jalon sont les SDK Apple et ZIPFoundation. Les données de compatibilité communautaires restent des déclarations des mainteneurs dans leur environnement.
+
+### Emplacement d’AltSign
+
+Le fichier `.gitmodules` d’AltStore référence `rileytestut/AltSign`. Le dépôt est accessible, non archivé et son dernier push observé date du 9 décembre 2026. La dernière version publiée et la licence GitHub n’ont pas été confirmées à cette adresse. WatchDev n’incorpore pas ce code. [Déclaration d’AltStore](https://github.com/altstoreio/AltStore/blob/56854e66fef2eac32dad88dcbad1dc131d430e60/.gitmodules) · [Dépôt AltSign au commit observé](https://github.com/rileytestut/AltSign/tree/1c44cfdcafc1ef301c9a0a20a96be0983bb5a003)
