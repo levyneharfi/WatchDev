@@ -9,9 +9,9 @@
 | Compilation WatchDev Test | Xcode 26.6 a compilé et vérifié les deux archives appareil. [Autonome](https://github.com/levyneharfi/WatchDev/actions/runs/51357722921) · [Compagnon](https://github.com/levyneharfi/WatchDev/actions/runs/51357731417) |
 | Contrôle des fichiers publiés | Les trois IPA ont été téléchargés depuis la préversion. Le vérificateur de structure et `sha256sum -c` ont réussi pour les trois. L’inspecteur Swift a reconnu un bundle iPhone dans le diagnostic, un bundle watchOS dans l’autonome et les deux bundles dans le compagnon |
 | Simulateur iPhone | Le journal confirme le lancement de WatchDev 0.1.1 et un processus encore actif après 5 secondes. L’exécution a ensuite été annulée alors que son statut global affichait encore « en cours ». [Journal du lancement](https://github.com/levyneharfi/WatchDev/actions/runs/51359205104/job/158674719191) |
-| iPhone physique | L’utilisateur confirme que WatchDev se lance et fonctionne sur son iPhone. Version exacte et valeurs du diagnostic à relever |
-| Apple Watch physique | État d’appairage en attente de relevé. Aucun transfert ou essai d’installation signalé |
-| Hypothèse ouverte | Visibilité d’une montre appairée via WatchConnectivity sur l’iPhone de référence pour une app iPhone autonome |
+| iPhone physique | Les captures montrent WatchDev à l’écran, « Appairage iPhone · Oui » et un rapport d’importation qui reconnaît WatchDev Test comme candidat watchOS |
+| Apple Watch physique | L’iPhone signale une montre appairée dans une session WatchConnectivity active. La joignabilité du compagnon et la version watchOS observée sont indisponibles. L’échange avec la montre, le transfert et l’installation restent à valider |
+| Hypothèse ouverte | Installation autorisée du compagnon sur la montre de référence depuis l’iPhone seul, avec un compte gratuit |
 | Fonctionnalité bloquée | Voir [BLOCKERS.md](BLOCKERS.md) |
 
 ## Sommes SHA-256 contrôlées
