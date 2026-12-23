@@ -10,7 +10,13 @@ public struct ArchiveApplication: Codable, Sendable, Identifiable {
     public let platform: String
     public let architectures: [String]
     public let path: String
-    public var isWatchOS: Bool { platform == "WatchOS" }
+    public let binaryPlatforms: [String]?
+    public let companionBundleIdentifier: String?
+    public let containsWatchDeviceSlice: Bool?
+
+    public var isWatchOS: Bool {
+        platform == "WatchOS" && containsWatchDeviceSlice == true
+    }
 }
 
 public struct ArchiveReport: Codable, Sendable {
@@ -30,7 +36,10 @@ public struct ArchiveInspector: Sendable {
     public init() {}
 
     public func inspect(url: URL) throws -> ArchiveReport {
-        let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+        let properties = try url.resourceValues(forKeys: [.fileSizeKey, .isRegularFileKey])
+        guard properties.isRegularFile == true, let size = properties.fileSize else {
+            throw ArchiveInspectionError.invalid("Sélectionnez un fichier IPA ou ZIP.")
+        }
         guard size <= 512 * 1024 * 1024 else { throw ArchiveInspectionError.invalid("Archive supérieure à 512 Mio.") }
         let archive = try Archive(url: url, accessMode: .read)
         var paths = Set<String>()
@@ -49,12 +58,13 @@ public struct ArchiveInspector: Sendable {
             guard total <= 1024 * 1024 * 1024 else { throw ArchiveInspectionError.invalid("Contenu décompressé supérieur à 1 Gio.") }
         }
         var apps: [ArchiveApplication] = []
+        var warnings = ["Analyse partielle. Signature, profils, frameworks et extensions restent à vérifier."]
         for entry in archive where entry.type == .file && entry.path.hasSuffix(".app/Info.plist") {
+            guard apps.count < 32 else { throw ArchiveInspectionError.invalid("Trop d’applications dans l’archive.") }
             let data = try read(entry, archive: archive, limit: 1024 * 1024)
             guard let plist = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
                   let bundleID = plist["CFBundleIdentifier"] as? String,
-                  !bundleID.isEmpty,
-                  bundleID.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "." || $0 == "-") }),
+                  Self.isBundleIdentifier(bundleID),
                   let executable = plist["CFBundleExecutable"] as? String,
                   !executable.isEmpty, !executable.contains("/"), !executable.contains("\\"), executable != ".", executable != ".." else {
                 throw ArchiveInspectionError.invalid("Info.plist invalide ou identifiant/exécutable absent.")
@@ -63,22 +73,53 @@ public struct ArchiveInspector: Sendable {
             guard let binary = archive[appPath + "/" + executable], binary.type == .file else {
                 throw ArchiveInspectionError.invalid("Exécutable de l’application absent.")
             }
-            let architectures = try MachOInspector.architectures(in: read(binary, archive: archive, limit: 128 * 1024 * 1024))
-            let platforms = plist["CFBundleSupportedPlatforms"] as? [String] ?? []
-            let platform = platforms.first ?? "Inconnue"
-            apps.append(ArchiveApplication(name: plist["CFBundleDisplayName"] as? String ?? plist["CFBundleName"] as? String ?? bundleID,
+            let slices = try MachOInspector.inspect(read(binary, archive: archive, limit: 128 * 1024 * 1024))
+            let architectures = Set(slices.map(\.architecture)).sorted()
+            let declaredPlatforms = plist["CFBundleSupportedPlatforms"] as? [String] ?? []
+            let platform = declaredPlatforms.first ?? "Inconnue"
+            let binaryPlatforms = Set(slices.flatMap(\.platforms)).sorted()
+            let containsWatchDeviceSlice = slices.contains {
+                $0.platforms == ["WatchOS"] && ["arm64", "arm64_32"].contains($0.architecture)
+            }
+            let companionID = plist["WKCompanionAppBundleIdentifier"] as? String
+            if !binaryPlatforms.contains(platform) {
+                warnings.append("\(bundleID) · la plateforme Mach-O ne confirme pas la plateforme déclarée.")
+            } else if platform == "WatchOS" && !containsWatchDeviceSlice {
+                warnings.append("\(bundleID) · aucun exécutable pour Apple Watch arm64 ou arm64_32.")
+            }
+            if let companionID, !Self.isBundleIdentifier(companionID) {
+                warnings.append("\(bundleID) · identifiant du compagnon invalide.")
+            }
+            apps.append(ArchiveApplication(
+                name: plist["CFBundleDisplayName"] as? String ?? plist["CFBundleName"] as? String ?? bundleID,
                 bundleIdentifier: bundleID, version: plist["CFBundleShortVersionString"] as? String ?? "?",
                 minimumOSVersion: plist["MinimumOSVersion"] as? String, platform: platform,
-                architectures: architectures, path: appPath))
+                architectures: architectures, path: appPath, binaryPlatforms: binaryPlatforms,
+                companionBundleIdentifier: companionID, containsWatchDeviceSlice: containsWatchDeviceSlice
+            ))
         }
         guard !apps.isEmpty else { throw ArchiveInspectionError.invalid("Aucune application compilée .app détectée.") }
-        var warnings = ["Analyse partielle. Signature, profils, frameworks, extensions et relations compagnon restent à vérifier.",
-                        "La plateforme provient du fichier Info.plist. Les commandes de chargement Mach-O restent à vérifier."]
-        if !apps.contains(where: \.isWatchOS) { warnings.append("Aucun composant watchOS détecté. Un exécutable iOS ne peut pas être converti en application watchOS.") }
-        if apps.contains(where: { $0.isWatchOS && !$0.architectures.contains(where: { ["arm64", "arm64_32"].contains($0) }) }) {
-            warnings.append("Architecture watchOS incompatible ou non reconnue.")
+        for app in apps where app.isWatchOS {
+            guard let ancestor = apps
+                .filter({ app.path.hasPrefix($0.path + "/Watch/") })
+                .max(by: { $0.path.count < $1.path.count }) else { continue }
+            if app.companionBundleIdentifier != ancestor.bundleIdentifier {
+                warnings.append("\(app.bundleIdentifier) · relation avec le bundle iPhone à vérifier.")
+            }
+        }
+        if !apps.contains(where: \.isWatchOS) {
+            warnings.append("Aucun composant watchOS pour montre physique détecté.")
         }
         return ArchiveReport(apps: apps, warnings: warnings)
+    }
+
+    private static func isBundleIdentifier(_ value: String) -> Bool {
+        let components = value.split(separator: ".", omittingEmptySubsequences: false)
+        return value.utf8.count <= 255 && !components.isEmpty && components.allSatisfy { component in
+            !component.isEmpty && component.allSatisfy {
+                $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-")
+            }
+        }
     }
 
     static func validate(path: String) throws {

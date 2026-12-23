@@ -83,7 +83,11 @@ struct ArchiveLibraryView: View {
                             List {
                                 LabeledContent("Identifiant", value: app.bundleIdentifier)
                                 LabeledContent("Version", value: app.version)
-                                LabeledContent("Plateforme", value: app.platform)
+                                LabeledContent("Plateforme déclarée", value: app.platform)
+                                LabeledContent("Plateforme Mach-O", value: app.binaryPlatforms?.joined(separator: ", ") ?? "Inconnue")
+                                if let companion = app.companionBundleIdentifier {
+                                    LabeledContent("Identifiant du compagnon", value: companion)
+                                }
                                 LabeledContent("Architectures", value: app.architectures.joined(separator: ", "))
                                 LabeledContent("Système minimal", value: app.minimumOSVersion ?? "Inconnu")
                                 LabeledContent("Chemin", value: app.path)
