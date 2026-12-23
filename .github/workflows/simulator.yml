@@ -1,0 +1,50 @@
+name: WatchDev iOS simulator smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: github.event.repository.visibility == 'public'
+    runs-on: macos-26
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build, install and launch WatchDev on an iPhone simulator
+        run: |
+          set -euo pipefail
+
+          xcodebuild -version
+          simulator=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+
+          devices = json.load(sys.stdin)["devices"]
+          for runtime in sorted(devices, reverse=True):
+              if ".iOS-" not in runtime:
+                  continue
+              for device in devices[runtime]:
+                  if device["name"].startswith("iPhone") and device["isAvailable"]:
+                      print(device["udid"])
+                      sys.exit(0)
+          sys.exit("No available iPhone simulator")
+          ')
+
+          derived="$RUNNER_TEMP/WatchDevSimulator"
+          xcodebuild -project WatchDev.xcodeproj -scheme WatchDev \
+            -configuration Debug -destination "id=$simulator" -derivedDataPath "$derived" \
+            CODE_SIGNING_ALLOWED=NO build
+
+          xcrun simctl bootstatus "$simulator" -b
+          xcrun simctl install "$simulator" "$derived/Build/Products/Debug-iphonesimulator/WatchDev.app"
+          launched=$(xcrun simctl launch "$simulator" org.watchdev.diagnostic)
+          echo "$launched"
+          pid=${launched##* }
+          [[ "$pid" =~ ^[0-9]+$ ]]
+          sleep 5
+          kill -0 "$pid"
+          echo "WatchDev process $pid is still running on simulator $simulator."
