@@ -7,7 +7,7 @@
 | WatchDev Test | watchOS 10+, cible appareil | Projet Xcode et contrôle de l’IPA lors du build |
 | Apple Watch Ultra 1 / watchOS 26.6 | Appairage et aller-retour WatchConnectivity à mesurer | Validation physique en attente |
 | Import | IPA iPhone avec ou sans Watch, ZIP d’un bundle Watch, .app.zip | Archives synthétiques et trois IPA produits par la CI. La plateforme Mach-O distingue l’appareil du simulateur dans la version 0.1.1 |
-| SideInstaller | Signature et installation de WatchDev sur l’iPhone | Test physique en attente |
+| WatchDev sur l’iPhone de référence | Installation et lancement | Lancement confirmé par l’utilisateur. Détails du parcours et version à relever |
 | Personal Team pour watchOS | Parcours dépendant de l’outillage et des capacités du profil | Parcours Apple documenté avec Xcode. Cas iPhone seul en attente |
 
 GitHub indique que les runners standard sont gratuits pour les dépôts publics. Le workflow s’arrête au niveau du job pour un dépôt de visibilité privée. Codemagic annonce actuellement 250 minutes macOS M2 gratuites par mois pour les comptes individuels. Vérifiez le solde de votre compte avant d’utiliser le workflow de repli. [GitHub Actions](https://docs.github.com/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions) · [Codemagic](https://codemagic.io/pricing/)
