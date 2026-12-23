@@ -65,6 +65,30 @@ jobs:
           verify WatchDev diagnostic
           if [[ -n "$STANDALONE_RUN" ]]; then verify WatchDevTestStandalone standalone; fi
           if [[ -n "$COMPANION_RUN" ]]; then verify WatchDevTestCompanion companion; fi
+      - name: Include dependency license in iPhone bundles
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          license_path = Path("Documentation/Licences/ZIPFoundation-MIT.txt")
+          for product in ("WatchDev", "WatchDevTestCompanion"):
+              archive = Path(f"release-files/{product}-unsigned.ipa")
+              if archive.exists():
+                  with ZipFile(archive, "a") as ipa:
+                      ipa.write(license_path, f"Payload/{product}.app/ZIPFoundation-MIT.txt")
+          PY
+          (
+            cd release-files
+            for ipa in *.ipa; do sha256sum "$ipa" > "$ipa.sha256"; done
+          )
+          python3 Scripts/verify-ipa.py release-files/WatchDev-unsigned.ipa \
+            --variant diagnostic --sha256-file release-files/WatchDev-unsigned.ipa.sha256
+          if [[ -f release-files/WatchDevTestCompanion-unsigned.ipa ]]; then
+            python3 Scripts/verify-ipa.py release-files/WatchDevTestCompanion-unsigned.ipa \
+              --variant companion --sha256-file release-files/WatchDevTestCompanion-unsigned.ipa.sha256
+          fi
       - name: Create GitHub prerelease
         env:
           GH_TOKEN: ${{ github.token }}
