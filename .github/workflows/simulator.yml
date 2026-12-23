@@ -11,8 +11,6 @@ jobs:
     if: github.event.repository.visibility == 'public'
     runs-on: macos-26
     timeout-minutes: 10
-    env:
-      WATCHDEV_SIMULATOR_BUILD: ${{ runner.temp }}/WatchDevSimulator
     steps:
       - uses: actions/checkout@v6
         with:
@@ -36,6 +34,7 @@ jobs:
           sys.exit("No available iPhone simulator")
           ')
           echo "WATCHDEV_SIMULATOR=$simulator" >> "$GITHUB_ENV"
+          echo "WATCHDEV_SIMULATOR_BUILD=$RUNNER_TEMP/WatchDevSimulator" >> "$GITHUB_ENV"
       - name: Build WatchDev for the simulator
         timeout-minutes: 4
         run: |
