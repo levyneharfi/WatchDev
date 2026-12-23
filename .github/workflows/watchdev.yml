@@ -1,0 +1,55 @@
+name: WatchDev unsigned builds
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/watchdev.yml'
+      - 'WatchDev.xcodeproj/**'
+      - 'WatchDev/**'
+      - 'Scripts/**'
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'Apps/**'
+      - 'Package.swift'
+      - 'Package.resolved'
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: Application to build
+        type: choice
+        options:
+          - diagnostic
+          - standalone
+          - companion
+          - all
+        default: diagnostic
+
+permissions:
+  contents: read
+
+jobs:
+  unsigned-ipa:
+    if: github.event.repository.visibility == 'public'
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      WATCHDEV_VARIANT: ${{ inputs.variant || 'diagnostic' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run Swift Package tests
+        run: swift test
+      - name: Build and verify unsigned IPA
+        run: Scripts/build-unsigned.sh "$WATCHDEV_VARIANT"
+      - name: Upload IPA and SHA-256 checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: WatchDev-${{ env.WATCHDEV_VARIANT }}-unsigned
+          path: |
+            artifacts/*.ipa
+            artifacts/*.ipa.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
