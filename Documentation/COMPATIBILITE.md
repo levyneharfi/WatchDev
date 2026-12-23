@@ -6,7 +6,7 @@
 | Liquid Glass | iOS 26 et ultérieur | Contrôles natifs dans le code, SwiftUI standard et matériaux sous iOS antérieur |
 | WatchDev Test | watchOS 10+, cible appareil | Projet Xcode et contrôle de l’IPA lors du build |
 | Apple Watch Ultra 1 / watchOS 26.6 | Appairage et aller-retour WatchConnectivity à mesurer | Validation physique en attente |
-| Import | IPA iPhone avec ou sans Watch, ZIP d’un bundle Watch, .app.zip | Archives synthétiques en test automatisé |
+| Import | IPA iPhone avec ou sans Watch, ZIP d’un bundle Watch, .app.zip | Archives synthétiques et trois IPA produits par la CI. La plateforme Mach-O distingue l’appareil du simulateur dans la version 0.1.1 |
 | SideInstaller | Signature et installation de WatchDev sur l’iPhone | Test physique en attente |
 | Personal Team pour watchOS | Parcours dépendant de l’outillage et des capacités du profil | Parcours Apple documenté avec Xcode. Cas iPhone seul en attente |
 

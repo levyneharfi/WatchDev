@@ -80,3 +80,9 @@ Les dépôts étudiés servent à la comparaison documentaire. Les sources reten
 ### Emplacement d’AltSign
 
 Le fichier `.gitmodules` d’AltStore référence `rileytestut/AltSign`. Le dépôt est accessible, non archivé et son dernier push observé date du 9 décembre 2026. La dernière version publiée et la licence GitHub n’ont pas été confirmées à cette adresse. WatchDev n’incorpore pas ce code. [Déclaration d’AltStore](https://github.com/altstoreio/AltStore/blob/56854e66fef2eac32dad88dcbad1dc131d430e60/.gitmodules) · [Dépôt AltSign au commit observé](https://github.com/rileytestut/AltSign/tree/1c44cfdcafc1ef301c9a0a20a96be0983bb5a003)
+
+### Suivi public des variantes watchOS
+
+- Le signalement SideStore décrit un défaut de cohérence entre l’identifiant du bundle Watch et celui du compagnon iPhone. Cela motive la vérification des relations de bundle dans l’inspecteur. [SideStore #1830](https://github.com/SideStore/SideStore/issues/1830)
+- AltStore Classic suit une proposition ouverte pour l’installation Apple Watch. Cette proposition reste une demande de prise en charge. [AltStore #1912](https://github.com/altstoreio/AltStore/issues/1912)
+- Fairway publie ses essais de la variante communautaire de SideStore pour Watch. Le scénario physique déclaré utilise Windows, un iPhone 16e, une Series 7 et un compte Apple gratuit. [README Fairway au commit étudié](https://github.com/9andmoai/Fairway/blob/ae14c024fb68cda13e38422faa9caabdb1413aab/README.md)

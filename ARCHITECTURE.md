@@ -5,7 +5,7 @@
 | `WatchDev/App` et `WatchDev/Features` | Navigation SwiftUI, présentation du diagnostic et import via Fichiers |
 | `WatchDev/Services/WatchSessionProbe.swift` | Activation WatchConnectivity, lecture de son état iOS, requête identifiée et expirante vers le compagnon de test |
 | `Sources/WatchDevCore` | Interprétation de la disponibilité et validation de la réponse, testables sur Linux |
-| `Sources/WatchDevArchive` | Inventaire ZIP/IPA en lecture seule, métadonnées et analyse d’en-têtes Mach-O |
+| `Sources/WatchDevArchive` | Inventaire ZIP/IPA en lecture seule, comparaison des plateformes déclarées et Mach-O, identification du binaire pour montre et cohérence de la relation avec le bundle iPhone |
 | `WatchDev/WatchTest` | Compteur watchOS stocké sur la montre et service de réponse dans la cible compagnon |
 | `Scripts` | Compilation des cibles, emballage IPA et contrôle de la structure, de la plateforme et de la somme SHA-256 |
 

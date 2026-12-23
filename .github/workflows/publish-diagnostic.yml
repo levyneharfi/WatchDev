@@ -95,7 +95,14 @@ jobs:
           DIAGNOSTIC_RUN: ${{ inputs.diagnostic_run }}
         run: |
           set -euo pipefail
-          build_commit=$(gh run view "$DIAGNOSTIC_RUN" --json headSha --jq .headSha)
-          gh release create "diagnostic-$DIAGNOSTIC_RUN" release-files/*.ipa release-files/*.ipa.sha256 \
-            --target "$build_commit" --prerelease --title "WatchDev · Diagnostic iPhone" \
-            --notes "IPA compilés avec Xcode et vérifiés avant publication. Le fichier WatchDev-unsigned.ipa est destiné à SideInstaller. Validation sur iPhone et Apple Watch en attente."
+          tag="diagnostic-$DIAGNOSTIC_RUN"
+          if release_draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null); then
+            [[ "$release_draft" == true ]]
+            gh release upload "$tag" release-files/*.ipa release-files/*.ipa.sha256
+            gh release edit "$tag" --draft=false --prerelease
+          else
+            build_commit=$(gh run view "$DIAGNOSTIC_RUN" --json headSha --jq .headSha)
+            gh release create "$tag" release-files/*.ipa release-files/*.ipa.sha256 \
+              --target "$build_commit" --prerelease --title "WatchDev · Diagnostic iPhone" \
+              --notes "IPA compilés avec Xcode et vérifiés avant publication. Le fichier WatchDev-unsigned.ipa est destiné à SideInstaller. Validation sur iPhone et Apple Watch en attente."
+          fi
